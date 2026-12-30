@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause — Choose the day you want</title>
+<style>
+:root { --bg:#10131b; --panel:#1b2130; --ink:#f4f2ec; --muted:#b8bfce; --accent:#e7c985; --line:#343c50; }
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#263047 0%,var(--bg) 58%);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;padding:24px}
+main{width:min(780px,100%);background:rgba(27,33,48,.94);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,54px);box-shadow:0 24px 80px #0007}
+.kicker{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0 24px}
+.message{font-size:clamp(18px,2.6vw,22px);white-space:pre-line}
+.action{margin-top:28px;padding:18px 20px;border-left:3px solid var(--accent);background:#ffffff08;font:600 16px/1.5 system-ui,sans-serif}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px 17px;background:#293246;color:var(--ink);font:600 15px system-ui,sans-serif}
+button.primary{background:var(--accent);color:#201c13;border-color:var(--accent)}
+button:hover{filter:brightness(1.12)}
+small,.note{color:var(--muted);font:13px/1.5 system-ui,sans-serif}
+#quiz{display:none;margin-top:30px;padding-top:25px;border-top:1px solid var(--line)}
+label{display:block;font:600 14px system-ui,sans-serif;margin:18px 0 8px}
+select,input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111723;color:var(--ink);font:15px system-ui,sans-serif}
+textarea{min-height:76px;resize:vertical}
+#custom{display:none;margin-top:22px;padding:22px;background:#111723;border-radius:14px;border:1px solid var(--line)}
+#custom h2{font-size:24px;margin-top:0}
+footer{margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker" id="phase">A pause before the spiral</div>
+  <h1 id="headline">You came here for a reason. Remember the reason.</h1>
+  <div class="message" id="message"></div>
+  <div class="action" id="action"></div>
+  <div class="buttons">
+    <button class="primary" id="start">Take the next step</button>
+    <button id="another">Give me another perspective</button>
+    <button id="notworking">This one isn't doing it for me</button>
+  </div>
+  <section id="quiz">
+    <h2>What's happening in you right now?</h2>
+    <p class="note">No judgment. Choose what feels true. The point is to find the real obstacle and give you a message that can reach you in this state—not just the ideal, energetic version of you.</p>
+    <label for="energy">How depleted do you feel?</label>
+    <select id="energy"><option value="empty">Completely drained; everything feels far away</option><option value="low">Tired, but I could do one small thing</option><option value="okay">I have energy, I'm just avoiding the effort</option><option value="wired">Restless, overstimulated, craving easy dopamine</option></select>
+    <label for="obstacle">What is the strongest pull toward YouTube right now?</label>
+    <select id="obstacle"><option value="comfort">I want comfort, company, or something easy</option><option value="overwhelm">The work feels huge, unclear, or impossible to start</option><option value="fear">I'm afraid I'll struggle, fail, or discover I don't understand</option><option value="reward">I feel I deserve a break / something enjoyable</option><option value="habit">It's automatic; I opened it before I even thought</option><option value="escape">I don't want to feel what I'm feeling</option></select>
+    <label for="need">What would help most in this moment?</label>
+    <select id="need"><option value="tiny">A tiny, obvious first step</option><option value="meaning">A reminder of why this matters to my life</option><option value="permission">Permission to be tired and still do a small amount</option><option value="truth">A firm reality check about what this choice costs</option><option value="structure">A simple plan so I don't have to decide</option></select>
+    <label for="task">What is the next duty you need to return to? (optional)</label>
+    <input id="task" placeholder="e.g. understand the next part of a lecture, solve one problem">
+    <label for="stakes">What is most at stake during finals for you? (optional)</label>
+    <input id="stakes" placeholder="e.g. the marks I can still earn, my confidence, my future options">
+    <label for="truth">What do you wish tired-you would remember? (optional)</label>
+    <textarea id="truth" placeholder="Something honest and personal—not a slogan."></textarea>
+    <div class="buttons"><button class="primary" id="make">Give me a call that reaches me</button><button id="closequiz">Back to the block page</button></div>
+    <div id="custom"></div>
+  </section>
+  <footer><small>This page is a pause, not a punishment. Rest, prayer, food, sleep, and meaningful connection are not wasted time. The aim is to interrupt automatic consumption and help you choose deliberately.</small></footer>
+</main>
+<script>
+const daytime = [
+{h:"You don't need to feel close to your future to move toward it.",m:"You may be tired enough that the engineer you want to become, the life you imagine, and the opportunities you're working for feel abstract and impossibly far away. That's okay. Your feelings tonight—or this morning—are not a reliable measurement of what your effort can build.\n\nThe next small action is real, even when the future feels unreal. One concept understood, one problem attempted, one page recalled: these are how distant ambitions become evidence, skill, options, and eventually a life you can actually live.",a:"Don't try to study everything. Open the material, find the next defined piece, and give it ten honest minutes."},
+{h:"Don't let the easiest choice make the most important choice for you.",m:"You already know what happens when YouTube gets the first say in your day: the next video becomes easier than deciding, and hours can pass before the part of you that cares about your future gets a proper vote.\n\nThis block is not saying you can never enjoy anything. It's protecting the window in which you need your judgment most. Give your brain something worthwhile to engage with first. Then, later, you can decide about entertainment from a steadier place—not from the craving that keeps asking for one more.",a:"Open your prepared task. Start with the first visible step—not a new plan, not a motivational search."},
+{h:"The marks still available to you are not imaginary.",m:"Finals season can make everything feel like one enormous verdict. But this moment is smaller than that: there are concepts you can understand, questions you can practice, and marks you can still earn.\n\nA few focused minutes won't rescue an entire semester by magic. They can, however, begin a session that changes what you know when the exam paper is in front of you. Don't surrender a real opportunity to a screen just because the result isn't immediate.",a:"Choose one exam-relevant subtopic or one problem. Work until you can explain what you did and why."},
+{h:"Tired-you deserves kindness—not a decision that tomorrow-you has to pay for.",m:"You are allowed to be tired. You are allowed to need comfort. But endless stimulation often borrows comfort from tomorrow: it delays sleep, leaves your mind buzzing, and makes the next morning crave the same easy escape.\n\nYou don't have to become a machine tonight. You only have to protect the next version of yourself a little. A small, contained effort—or a deliberate, genuinely restorative rest—is kinder than drifting into something that leaves you depleted and disappointed.",a:"Ask: do I need real rest, or am I seeking stimulation because starting feels hard? Choose honestly, then act on that answer."},
+{h:"You don't have to become her today. You have to give her evidence.",m:"The capable engineer, the articulate thinker, the woman with choices and a future she helped build—she can feel distant when you're exhausted. Don't use that distance as proof she's unattainable.\n\nShe isn't built by one dramatic day. She's built through ordinary moments in which you read when reading is hard, try a problem before you feel clever, and return after drifting. This is one of those moments. Let it count in a modest, concrete way.",a:"Make one piece of evidence: a solved step, a recalled idea, a clear explanation, or a completed study block."},
+{h:"Starting from scratch is hard. Returning to a prepared next step is easier.",m:"Part of what makes distraction dangerous is that afterward, your work can feel like a mountain you must re-climb: decide what matters, find the material, remember where you were, and overcome the whole starting barrier again.\n\nYou can make the return much easier. Keep a task open, a note saying exactly where you stopped, and a next step small enough that tired-you doesn't need to negotiate. You don't need a perfect plan. You need a handrail back into your work.",a:"Write one line: “When I return, I will ___.” Then do that exact action for ten minutes."},
+{h:"A craving is a request—not an instruction.",m:"Your brain is asking for something easy, engaging, and immediately rewarding. You can hear that request without obeying it instantly. You don't need to fight the craving with a grand speech; you can let it pass while giving your attention something else to hold.\n\nThe work in front of you may be less stimulating at first. That doesn't mean it's empty. Understanding a difficult idea, becoming capable, earning marks, and opening future doors are slower rewards—but they're yours to build.",a:"Put the next useful material in front of you and begin with a question you can answer or a step you can attempt."},
+{h:"Protect the day before it gets decided for you.",m:"The morning isn't a blank space to fill with whatever is easiest. It's a chance to establish what your attention belongs to before the feed starts choosing for you.\n\nIf you eat while watching, and watching turns into hours, you don't need to shame yourself for the pattern. You need to interrupt it. Give yourself a useful first input and a clear first duty. Let the day begin with something that strengthens your ability to choose—not something that keeps choice on hold.",a:"Finish breakfast without opening the feed, or put a useful lecture, reading, or planned audio in its place. Then move straight to your first task."}
+];
+const evening = [
+{h:"The hour was enough. Let it stay an hour.",m:"You came for a break, and an hour of watching can be enough to enjoy, decompress, and have something pleasant in your day. The danger is not that you enjoyed it. The danger is letting the end of that hour disappear into autoplay and handing the rest of the night away by default.\n\nYour duties are still waiting, and you don't need to feel inspired to return. You need a clean exit and a small next step. You can enjoy entertainment and still be a person who keeps her promises to herself.",a:"Close the tab now. Stand up, get water, and return to the exact task you prepared before the break."},
+{h:"Don't trade the rest of tonight for one more video you won't remember.",m:"The first hour gave you the enjoyment you wanted. Another stretch may give you less satisfaction than it promises—and cost you the study time, sleep, and calmer morning you actually need.\n\nFinals are not asking you to be perfect or never relax. They're asking you to use the remaining time with care. The marks still on the table deserve a chance. Your future doesn't need a heroic all-nighter; it needs you to stop the leak and do the next useful thing.",a:"Choose one bounded task for tonight: a problem, a section, or a short recall session. Then stop at a sensible time."},
+{h:"You can stop without feeling finished.",m:"Videos are designed to make the next one feel like the natural continuation. Your life doesn't have to follow that sequence. You can leave while the feed still has more to offer—and that is not deprivation; it's exercising the ability to choose what comes next.\n\nYou may not feel ready to study. You may still want another video. Let that feeling exist in the background while you take the first step. Readiness can follow action.",a:"Close YouTube. Open your study material and do five minutes of the next task. Reassess only after you've begun."},
+{h:"Tonight is not separate from tomorrow's you.",m:"The way you end the night shapes the way you enter the morning. If you keep consuming until you're overstimulated and exhausted, you may wake up already craving the easiest thing again. If you step away now, you give tomorrow-you a better chance at a clear start.\n\nThis is not about squeezing every minute for productivity. It's about refusing to let an algorithm decide your bedtime, your attention, and the opening hours of another day.",a:"End the consumption loop, complete one small duty if appropriate, and protect a calm wind-down and sleep."},
+{h:"The future you want is built in the unglamorous return.",m:"You already had your hour. Now comes the quiet part that actually changes your trajectory: returning to the lecture, trying the problem, recalling what you learned, or finishing the task you left behind.\n\nIt may not feel moving. It may not make you feel like your future is suddenly close. But it gives you something stronger than a feeling—progress you can point to. Let tonight contain that too.",a:"Return to your prepared task. Work one small, clearly defined segment; don't spend the return deciding what to do."},
+{h:"A break should give you back to yourself—not take the whole evening.",m:"You wanted a little relief. You got some. Now notice whether continuing is actually restoring you or simply keeping you occupied. If you're tired, choose a real recovery: food, a shower, prayer, a quiet wind-down, sleep, or time with someone you love. If you're avoiding a task, make its first step smaller.\n\nEither way, you can choose deliberately now. You don't owe the feed the rest of your attention.",a:"Name what you need—rest or a start—and take the matching next action. No more automatic autoplay."}
+];
+let currentList=daytime, currentIndex=-1;
+function choose(list){currentList=list;let n=Math.floor(Math.random()*list.length);if(list.length>1&&n===currentIndex)n=(n+1)%list.length;currentIndex=n;render(list[n]);}
+function render(x){document.getElementById('headline').textContent=x.h;document.getElementById('message').textContent=x.m;document.getElementById('action').textContent=x.a;}
+function setPhase(){let d=new Date(),h=d.getHours();if(h>=20){document.getElementById('phase').textContent="After your hour: choose the exit";choose(evening);}else{document.getElementById('phase').textContent="A pause before the spiral";choose(daytime);}}
+document.getElementById('another').onclick=()=>choose(currentList);
+document.getElementById('start').onclick=()=>{let t=document.getElementById('task').value.trim();document.getElementById('quiz').style.display='none';document.getElementById('custom').style.display='none';alert((t?"Next step: "+t:"Next step: open your prepared task and begin for ten minutes.")+"\n\nNo more deciding from the block page. Go.");};
+document.getElementById('notworking').onclick=()=>{document.getElementById('quiz').style.display='block';document.getElementById('custom').style.display='none';document.getElementById('quiz').scrollIntoView({behavior:'smooth'});};
+document.getElementById('closequiz').onclick=()=>{document.getElementById('quiz').style.display='none';};
+document.getElementById('make').onclick=()=>{
+ const e=document.getElementById('energy').value,o=document.getElementById('obstacle').value,n=document.getElementById('need').value,t=document.getElementById('task').value.trim(),s=document.getElementById('stakes').value.trim(),truth=document.getElementById('truth').value.trim();
+ let lead,body,step;
+ if(e==="empty"){lead="You don't have to conquer the day from this state.";body="You're exhausted, and pretending otherwise won't help. But exhaustion doesn't mean every choice is equal. You can protect your future with a tiny action, or choose genuine recovery without letting the feed keep you awake and wired. Your ambitions may feel far away because you're depleted—not because they stopped mattering.";step="Choose either ten gentle minutes on one prepared task, or a deliberate restorative break and bedtime. No endless scrolling as a substitute for rest.";}
+ else if(o==="overwhelm"){lead="The task is too big in your head. Make it small in the world.";body="You don't need to solve the whole semester or map your whole future right now. You need one visible step. Once you begin, the next step can become clearer. You can make the return easy enough that tired-you doesn't have to invent a plan.";step="Shrink the task until it takes ten minutes: "+(t||"open the material, identify one question, and attempt the first step")+".";
+ }
+ else if(o==="fear"){lead="Struggling with the material is not a reason to avoid meeting it.";body="Avoidance protects you from the discomfort of not knowing for a little while, but it doesn't build the understanding or marks you want. You don't have to be good at this first. You have to let yourself see where you're stuck so you can work on it.";step="Attempt one problem or explain one concept imperfectly. Mark the gap, then work on that gap.";}
+ else if(o==="reward"){lead="You can deserve a break and still choose when it ends.";body="Enjoyment isn't a moral failure. But you already gave yourself an hour; letting the next hour happen automatically may not feel like a reward afterward. You can keep your promise to return and still enjoy your leisure later.";step="Close the tab, take a short physical reset, and return to "+(t||"the next small duty")+".";}
+ else if(o==="habit"){lead="An automatic click doesn't have to become an automatic afternoon.";body="You caught the pattern. That is the moment to insert choice. You don't need to debate the whole future; just change what happens in the next sixty seconds. Your attention is still yours to redirect.";step="Close the tab now. Put your prepared task in front of you and begin the first five minutes.";}
+ else if(o==="escape"){lead="You may need care for what you're feeling—not another hour of not feeling it.";body="If something is heavy, acknowledge it. Take a breath, pray, write a line, talk to someone, or choose real rest. But don't let an endless feed quietly decide how the whole day goes. You can tend to yourself and still take one small step toward what matters.";step="Name the feeling in one sentence, choose the care you need, then decide on one tiny duty or a deliberate rest.";}
+ else {lead="You can begin without feeling ready.";body="Your brain is asking for the easy reward. You can hear it without following it. A small action gives you something tangible to return to; it makes the task less like starting from zero and more like continuing a path you've already opened.";step="Start ten minutes of "+(t||"your prepared next task")+". You only need to begin, not finish everything.";}
+ if(n==="meaning"){body+="\n\n"+(s?"What is at stake for you: "+s+". ":"")+"The future you want is built from these ordinary choices, even when you cannot feel the future close right now.";}
+ if(n==="permission"){body+="\n\nYou are allowed to be tired. Make the task smaller, or choose real recovery. You do not have to punish yourself to make progress.";}
+ if(n==="truth"){body+="\n\nThe honest cost is not just this hour: it's the lost chance to understand, practice, earn marks, protect sleep, and make tomorrow easier. One more video cannot give you those things.";}
+ if(n==="structure"){step="Follow a prepared sequence: open the material → "+(t||"identify the next small section")+" → work ten minutes → leave a one-line note about where to resume.";}
+ if(truth)body+="\n\nRemember this: “"+truth+"”";
+ document.getElementById('custom').innerHTML="<h2>"+lead+"</h2><p>"+body.replace(/\n\n/g,"</p><p>")+"</p><div class='action'>"+step+"</div><p class='note'>This is a compassionate wake-up call, not a verdict on you. Take the next step now.</p>";
+ document.getElementById('custom').style.display='block';document.getElementById('custom').scrollIntoView({behavior:'smooth'});
+};
+setPhase();
+</script>
+</body>
+</html>
